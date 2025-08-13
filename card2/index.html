@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Undangan Pernikahan – Anisa & Budi</title>
+  <meta name="description" content="Undangan pernikahan digital dengan animasi halus dan desain responsif."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#faf6ee;          /* warna dasar */
+      --ink:#2a2a2a;         /* warna teks */
+      --muted:#6e6b65;       /* teks sekunder */
+      --brand:#6d95a3;       /* aksen */
+      --brand-2:#c7a27a;     /* aksen sekunder */
+      --card:#ffffffcc;      /* kartu transparan */
+      --ring:rgba(0,0,0,.06);
+      --radius:1.25rem;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color:var(--ink); background:var(--bg); line-height:1.6; overflow-x:hidden;
+    }
+
+    /* NAV */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(8px);
+      background:linear-gradient(180deg, #ffffffdd, #ffffffb0 60%, transparent);
+      border-bottom:1px solid var(--ring);
+    }
+    .nav{max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:12px 16px}
+    .brand{font-family:"Great Vibes", cursive; font-size:32px; color:var(--brand-2); letter-spacing:.5px}
+    nav a{color:var(--ink); text-decoration:none; font-weight:500; margin:0 10px; padding:8px 10px; border-radius:999px}
+    nav a:hover{background:rgba(0,0,0,.05)}
+    .menu-btn{display:none; border:0; background:transparent; font-size:28px; cursor:pointer}
+
+    /* HERO */
+    .hero{position:relative; min-height:100svh; display:grid; place-items:center; text-align:center; overflow:hidden}
+    .hero::before{
+      content:""; position:absolute; inset:0;
+      background:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2400&auto=format&fit=crop') center/cover no-repeat fixed;
+      transform:scale(1.05);
+    }
+    .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(#00000026, #00000055)}
+    .hero-inner{position:relative; z-index:2; color:#fff; padding:80px 16px; max-width:900px}
+    .names{font-family:"Great Vibes", cursive; font-size:clamp(44px,9vw,96px); line-height:1; margin:0 0 10px}
+    .date{font-weight:600; letter-spacing:.08em; text-transform:uppercase}
+    .sub{opacity:.9}
+    .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid var(--ring)}
+    .cta{display:inline-flex; gap:10px; align-items:center; margin-top:18px}
+    .btn{display:inline-block; border-radius:999px; padding:12px 18px; font-weight:600; text-decoration:none; border:1px solid transparent}
+    .btn.primary{background:var(--brand); color:#fff}
+    .btn.ghost{border-color:#fff; color:#fff}
+
+    /* COUNTDOWN */
+    .countdown{display:grid; grid-template-columns:repeat(4, minmax(60px,1fr)); gap:10px; margin-top:18px}
+    .time{padding:14px 10px; background:#ffffff22; border:1px solid #ffffff3a; border-radius:14px}
+    .time b{display:block; font-size:clamp(18px,5vw,28px)}
+    .time span{font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.9}
+
+    /* SECTIONS */
+    section{max-width:1100px; margin:80px auto; padding:0 16px}
+    h2.section-title{font-family:"Great Vibes", cursive; font-size:clamp(36px,6vw,64px); color:var(--brand-2); text-align:center; margin:0 0 22px}
+    p.lead{text-align:center; color:var(--muted); max-width:800px; margin:0 auto 22px}
+
+    /* COUPLE */
+    .couple{display:grid; grid-template-columns:1fr; gap:18px}
+    .person{display:grid; grid-template-columns:120px 1fr; align-items:center; gap:14px; padding:16px; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid var(--ring)}
+    .avatar{width:110px; aspect-ratio:1/1; border-radius:50%; overflow:hidden; border:4px solid #fff; box-shadow:0 6px 16px rgba(0,0,0,.08)}
+    .avatar img{width:100%; height:100%; object-fit:cover}
+    .person h3{margin:.2rem 0 0; font-size:20px}
+    .person small{color:var(--muted)}
+
+    /* STORY TIMELINE */
+    .timeline{display:grid; gap:12px}
+    .tl{display:grid; grid-template-columns:60px 1fr; gap:12px; align-items:flex-start; padding:16px; background:#fff; border:1px solid var(--ring); border-radius:var(--radius)}
+    .tl .dot{width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--brand); color:#fff; font-weight:700}
+
+    /* GALLERY */
+    .grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:10px}
+    .grid img{width:100%; height:180px; object-fit:cover; border-radius:14px}
+
+    /* EVENT CARDS */
+    .events{display:grid; grid-template-columns:1fr; gap:12px}
+    .event{padding:18px; background:#fff; border-radius:var(--radius); border:1px solid var(--ring); box-shadow:var(--shadow)}
+    .event h4{margin:0 0 4px}
+    .event .meta{color:var(--muted)}
+
+    /* RSVP */
+    form{display:grid; gap:10px}
+    input, textarea, select{padding:12px 14px; border-radius:12px; border:1px solid var(--ring); font:inherit; outline:none}
+    input:focus, textarea:focus, select:focus{box-shadow:0 0 0 4px rgba(109,149,163,.15); border-color:var(--brand)}
+    .form-grid{display:grid; grid-template-columns:1fr; gap:10px}
+
+    /* FOOTER */
+    footer{margin-top:100px; padding:30px 16px; text-align:center; color:#777}
+
+    /* REVEAL ANIMATIONS */
+    [data-reveal]{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+    [data-reveal].show{opacity:1; transform:none}
+
+    /* PETALS */
+    .petal{position:absolute; top:-10vh; left:var(--x); width:18px; height:18px; background:radial-gradient(circle at 30% 30%, #fff 0 40%, #ffd1e0 60% 100%); border-radius:60% 40% 60% 40%; filter:blur(.2px); opacity:.7; animation:fall var(--d) linear infinite; transform:rotate(var(--r))}
+    @keyframes fall{to{transform:translateY(120vh) rotate(calc(var(--r) + 1turn))}}
+
+    /* RESPONSIVE */
+    @media (min-width:720px){
+      .menu-btn{display:none}
+      .couple{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:repeat(3, 1fr)}
+      .events{grid-template-columns:repeat(2, 1fr)}
+      .form-grid{grid-template-columns:1fr 1fr}
+      .person{grid-template-columns:140px 1fr}
+      .avatar{width:128px}
+    }
+    @media (max-width:720px){
+      nav{display:none}
+      .menu-btn{display:block}
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce){
+      .petal{animation:none}
+      [data-reveal]{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="nav">
+      <div class="brand">Anisa & Budi</div>
+      <button class="menu-btn" aria-label="Menu" id="menuBtn">☰</button>
+      <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#info">Info</a>
+        <a href="#story">Story</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#rsvp">RSVP</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home" aria-label="Sampul">
+    <!-- petals -->
+    <div id="petals"></div>
+    <div class="hero-inner">
+      <p class="sub" data-reveal>Undangan Pernikahan</p>
+      <h1 class="names" data-reveal>Anisa & Budi</h1>
+      <p class="date" data-reveal>18 Maret 2030 • Garut, Jawa Barat</p>
+      <div class="countdown" id="countdown" aria-label="Hitung Mundur" data-reveal>
+        <div class="time"><b id="dd">0</b><span>Hari</span></div>
+        <div class="time"><b id="hh">0</b><span>Jam</span></div>
+        <div class="time"><b id="mm">0</b><span>Menit</span></div>
+        <div class="time"><b id="ss">0</b><span>Detik</span></div>
+      </div>
+      <div class="cta" data-reveal>
+        <a class="btn primary" href="#rsvp">Konfirmasi Kehadiran</a>
+        <a class="btn ghost" href="#info">Lihat Detail</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPLE -->
+  <section aria-labelledby="couple-title">
+    <h2 id="couple-title" class="section-title" data-reveal>Mempelai</h2>
+    <p class="lead" data-reveal>Dengan segala kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.</p>
+    <div class="couple">
+      <article class="person" data-reveal>
+        <div class="avatar"><img src="pr.jpg" alt="Mempelai wanita" loading="lazy"></div>
+        <div>
+          <h3>Anisa Kurniasari</h3>
+          <small>Putri dari Bpk. Ahmad & Ibu Siti</small>
+          <p>Wanita yang ceria dan penyayang, siap memulai babak baru penuh kasih.</p>
+        </div>
+      </article>
+      <article class="person" data-reveal>
+        <div class="avatar"><img src="lk.jpg" alt="Mempelai pria" loading="lazy"></div>
+        <div>
+          <h3>Budi Santoso</h3>
+          <small>Putra dari Bpk. Bambang & Ibu Ratna</small>
+          <p>Pria yang ramah dan bertanggung jawab, siap membangun rumah tangga bersama.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="info" aria-labelledby="info-title">
+    <h2 id="info-title" class="section-title" data-reveal>Waktu & Tempat</h2>
+    <div class="events">
+      <div class="event" data-reveal>
+        <h4>Akad Nikah</h4>
+        <div class="meta">Sabtu, 18 Maret 2030 • 08.00 WIB</div>
+        <p>Masjid Al-Ikhlas, Garut, Jawa Barat.</p>
+      </div>
+      <div class="event" data-reveal>
+        <h4>Resepsi</h4>
+        <div class="meta">Sabtu, 18 Maret 2030 • 11.00 – 14.00 WIB</div>
+        <p>Gedung Serbaguna Garut. Mohon hadir tepat waktu 🙏</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" aria-labelledby="story-title">
+    <h2 id="story-title" class="section-title" data-reveal>Our Story</h2>
+    <div class="timeline">
+      <div class="tl" data-reveal>
+        <div class="dot">2019</div>
+        <div>
+          <h4>Berkenalan</h4>
+          <p>Kami dipertemukan lewat teman kampus, lalu mulai bertukar cerita.</p>
+        </div>
+      </div>
+      <div class="tl" data-reveal>
+        <div class="dot">2022</div>
+        <div>
+          <h4>Lamaran</h4>
+          <p>Kedua keluarga bertemu dan menyatakan komitmen.</p>
+        </div>
+      </div>
+      <div class="tl" data-reveal>
+        <div class="dot">2030</div>
+        <div>
+          <h4>Hari Bahagia</h4>
+          <p>Dengan memohon ridho Allah SWT, kami mengikat janji suci pernikahan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" class="section-title" data-reveal>Gallery</h2>
+    <div class="grid">
+      <img data-reveal src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=900&auto=format&fit=crop" alt="Foto prewedding 1" loading="lazy">
+      <img data-reveal src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=900&auto=format&fit=crop" alt="Foto prewedding 2" loading="lazy">
+      <img data-reveal src="https://images.unsplash.com/photo-1503440779633-1de26b3ff6c4?q=80&w=900&auto=format&fit=crop" alt="Foto prewedding 3" loading="lazy">
+      <img data-reveal src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=900&auto=format&fit=crop" alt="Foto prewedding 4" loading="lazy">
+      <img data-reveal src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=900&auto=format&fit=crop" alt="Foto prewedding 5" loading="lazy">
+      <img data-reveal src="https://images.unsplash.com/photo-1503440779633-1de26b3ff6c4?q=80&w=900&auto=format&fit=crop" alt="Foto prewedding 6" loading="lazy">
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp" aria-labelledby="rsvp-title">
+    <h2 id="rsvp-title" class="section-title" data-reveal>RSVP</h2>
+    <p class="lead" data-reveal>Mohon konfirmasi kehadiran Anda agar kami dapat mempersiapkan yang terbaik.</p>
+    <form class="card" style="padding:16px" data-reveal onsubmit="rsvp(event)">
+      <div class="form-grid">
+        <input required name="nama" placeholder="Nama lengkap" />
+        <select required name="jumlah">
+          <option value="">Jumlah tamu</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+      <select required name="status">
+        <option value="">Kehadiran</option>
+        <option>Hadir</option>
+        <option>Tidak bisa hadir</option>
+      </select>
+      <textarea name="pesan" rows="3" placeholder="Ucapan untuk mempelai"></textarea>
+      <button class="btn primary" type="submit">Kirim RSVP</button>
+    </form>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Anisa & Budi — Terima kasih atas doa dan kehadirannya ♥
+  </footer>
+
+  <script>
+    // MOBILE MENU (simple)
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    menuBtn?.addEventListener('click', ()=>{
+      nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // SCROLL REVEAL
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('show'); io.unobserve(e.target);
+        }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+    // COUNTDOWN (set your wedding date here)
+    const target = new Date('2030-03-18T08:00:00+07:00').getTime();
+    const dd=document.getElementById('dd'), hh=document.getElementById('hh'), mm=document.getElementById('mm'), ss=document.getElementById('ss');
+    function tick(){
+      const now = Date.now();
+      let d = Math.max(0, target - now);
+      const days = Math.floor(d/86400000); d%=86400000;
+      const hrs  = Math.floor(d/3600000);  d%=3600000;
+      const min  = Math.floor(d/60000);    d%=60000;
+      const sec  = Math.floor(d/1000);
+      dd.textContent=String(days);
+      hh.textContent=String(hrs).padStart(2,'0');
+      mm.textContent=String(min).padStart(2,'0');
+      ss.textContent=String(sec).padStart(2,'0');
+    }
+    tick(); setInterval(tick, 1000);
+
+    // DYNAMIC YEAR
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // PETALS generator
+    const petals = document.getElementById('petals');
+    const N = 18; // jumlah kelopak
+    for(let i=0;i<N;i++){
+      const s = document.createElement('span');
+      s.className='petal';
+      s.style.setProperty('--x', Math.random()*100 + 'vw');
+      s.style.setProperty('--d', 6 + Math.random()*8 + 's');
+      s.style.setProperty('--r', Math.random()*360 + 'deg');
+      petals.appendChild(s);
+    }
+
+    // RSVP handler (demo only)
+    function rsvp(ev){
+      ev.preventDefault();
+      const data = Object.fromEntries(new FormData(ev.target).entries());
+      alert(`Terima kasih, ${data.nama}!\nStatus: ${data.status}\nJumlah tamu: ${data.jumlah}`);
+      ev.target.reset();
+    }
+  </script>
+</body>
+</html>
